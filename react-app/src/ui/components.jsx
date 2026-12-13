@@ -13,6 +13,8 @@ import {
   StepperChild as DSStepperChild,
   SegmentedProgress as DSSegmentedProgress,
   Stepper as DSStepper,
+  Select as DSSelect,
+  Dialog as DSDialog,
 } from "@ba-design-system/react";
 export function ActionButton({ variant = "ghost", size = "small", disabled, children, ...props }) {
   return <DSButton {...props} Type={variant === "primary" ? "Primary" : variant === "default" ? "Default" : "Ghost"} Size={size === "large" ? "Large" : "Small"} Enabled={!disabled} {...{ "Leading Icon": false, "Tailing Icon": false }}>{children}</DSButton>;
@@ -32,4 +34,8 @@ export const SegmentedChild = DSSegmentedChild;
 export const StepperChild = DSStepperChild;
 export const SegmentedProgress = DSSegmentedProgress;
 export const Stepper = DSStepper;
+export function Select({ id, label, value, options, onChange, disabled }) {
+  return <DSSelect id={id} label={label} value={String(value)} options={options} onChange={onChange} disabled={disabled} className="studio-select" />;
+}
+export const Dialog = DSDialog;
 
