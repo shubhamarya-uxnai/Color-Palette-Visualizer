@@ -1,6 +1,8 @@
 @import "../../styles.css";
 @import "../../../../va-design-system/dist/consumer.css";
 .figma-button{max-width:none}
+.sidebar-upload{padding:14px 16px;border-bottom:1px solid var(--border)}
+.sidebar-upload .figma-button{width:100%;justify-content:center}
 .figma-button:disabled{background:var(--secondary);color:var(--muted-foreground);border:1px solid var(--border);opacity:.72;cursor:not-allowed}
 .figma-button:disabled .figma-label{color:var(--muted-foreground)}
 .figma-icon-button{flex:none}

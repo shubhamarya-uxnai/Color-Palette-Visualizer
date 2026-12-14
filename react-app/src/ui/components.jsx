@@ -15,6 +15,8 @@ import {
   Stepper as DSStepper,
   Select as DSSelect,
   Dialog as DSDialog,
+  Header as DSHeader,
+  UpdatesDialog as DSUpdatesDialog,
 } from "@ba-design-system/react";
 export function ActionButton({ variant = "ghost", size = "small", disabled, children, ...props }) {
   return <DSButton {...props} Type={variant === "primary" ? "Primary" : variant === "default" ? "Default" : "Ghost"} Size={size === "large" ? "Large" : "Small"} Enabled={!disabled} {...{ "Leading Icon": false, "Tailing Icon": false }}>{children}</DSButton>;
@@ -38,4 +40,6 @@ export function Select({ id, label, value, options, onChange, disabled }) {
   return <DSSelect id={id} label={label} value={String(value)} options={options} onChange={onChange} disabled={disabled} className="studio-select" />;
 }
 export const Dialog = DSDialog;
+export const Header = DSHeader;
+export const UpdatesDialog = DSUpdatesDialog;
 
