@@ -61,7 +61,7 @@ function App() {
   const [selectedGroups, setSelectedGroups] = useState(null), [selectedLayers, setSelectedLayers] = useState(["Generated", "Edited"]);
   const [anchor, setAnchor] = useState(null), [hover, setHover] = useState(null), [visualized, setVisualized] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false), [settingsTab, setSettingsTab] = useState("appearance"), [updatesOpen, setUpdatesOpen] = useState(false);
-  const [appearance, setAppearance] = useState(() => { try { return JSON.parse(localStorage.getItem("palette.appearance") || "{}"); } catch { return {}; } });
+  const [appearance, setAppearance] = useState(() => { try { return JSON.parse(localStorage.getItem("palette.appearance.v2") || "{}"); } catch { return {}; } });
   const fileInput = useRef(null);
   const groups = [...new Set(colors.map(c => c.group))], layers = [...new Set([...colors.map(c => c.layer), "Generated", "Edited"])];
   const shown = colors.filter(c => (selectedGroups === null || selectedGroups.includes(c.group)) && selectedLayers.includes(c.layer));
@@ -73,8 +73,8 @@ function App() {
   const updateDraft = (id, patch) => setDraft(rows => rows.map(c => c.id === id ? { ...c, ...patch } : c));
   const applyDraft = () => { const invalid = draft.find(c => !normalizeHex(c.hex)); if (invalid) { setError(`Invalid hex value for ${invalid.name || "a color"}.`); return; } const next = draft.map(c => ({ ...c, hex: normalizeHex(c.hex), name: c.name.trim() || "Unnamed color", group: c.group.trim() || "Manual Palette" })); setColors(next); setSelectedGroups(null); setAnchor(null); setVisualized(true); closeModal(); };
   const setAngle = (axis, value) => setAngles(current => ({ ...current, [axis]: Math.max(axis === "x" ? -83 : -180, Math.min(axis === "x" ? 83 : 180, Number(value) || 0)) }));
-  const setLook = (key, value) => { const next = { ...appearance, [key]: value }; setAppearance(next); localStorage.setItem("palette.appearance", JSON.stringify(next)); if (value) document.documentElement.setAttribute(key, value); else document.documentElement.removeAttribute(key); };
-  const resetLook = () => { localStorage.removeItem("palette.appearance"); setAppearance({}); document.documentElement.setAttribute("data-theme", "light"); document.documentElement.setAttribute("data-temperature", "cherry"); ["data-contrast", "data-screen", "data-text-scale"].forEach(k => document.documentElement.removeAttribute(k)); };
+  const setLook = (key, value) => { const next = { ...appearance, [key]: value }; setAppearance(next); localStorage.setItem("palette.appearance.v2", JSON.stringify(next)); if (value) document.documentElement.setAttribute(key, value); else document.documentElement.removeAttribute(key); };
+  const resetLook = () => { localStorage.removeItem("palette.appearance.v2"); setAppearance({}); document.documentElement.setAttribute("data-theme", "light"); document.documentElement.setAttribute("data-temperature", "cherry"); ["data-contrast", "data-screen", "data-text-scale"].forEach(k => document.documentElement.removeAttribute(k)); };
   React.useEffect(() => { Object.entries(appearance).forEach(([key, value]) => value && document.documentElement.setAttribute(key, value)); }, []);
   return <div className="app">
     <Header
